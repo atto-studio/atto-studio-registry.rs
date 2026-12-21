@@ -4,7 +4,7 @@ Extension and skill registry for [Atto Studio](https://github.com/atto-studio), 
 
 ## Status
 
-> Status: local hardened scaffold of the signed package registry library, with archive, resolver, revocation and verification tests. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of the signed package registry library, with archive, resolver, revocation and verification tests. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -38,14 +38,14 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (10 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699903003 passed for revision `ea93727b97b854cb1aa12240e5c1f3df8dbf1751`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - In-process library only: no HTTP registry service, remote fetch, persistent database or transparency log is implemented.
 - Publishing workflows, live network downloads and third-party registry interoperability are NOT_EXECUTED.
-- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 
 ## Scope and ownership
