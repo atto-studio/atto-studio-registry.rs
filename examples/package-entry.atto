@@ -1,0 +1,29 @@
+// Illustrative sketch for atto-studio-registry.rs: how a package
+// registry entry could look in Atto. Design goal, not yet executable.
+
+define pub module registry as
+
+  define enum Visibility as
+    Public
+    Org
+    Private
+  end
+
+  // A registry entry: a package name, its version and visibility.
+  define class PackageEntry as
+    string name: ""
+    string version: "0.0.0"
+    Visibility visibility: Visibility.Private
+  end
+
+  pub fnc is_installable(PackageEntry entry) -> bool ::
+    return entry.visibility != Visibility.Private
+  end
+
+  // Registry lookups are import paths in Atto source:
+  //   import module math from "+lib/math"
+  pub fnc import_path(string owner, string name) -> string ::
+    return "+" + owner + "/" + name
+  end
+
+end
